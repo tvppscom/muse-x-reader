@@ -13,13 +13,16 @@ Python 标准库、零依赖、只读：只联系公开的帖子数据接口，
 ## 命令
 
 ```bash
-python3 ~/workspace/custom-skills/x-reader/scripts/xread.py read <x.com 链接或帖子ID>
-python3 ~/workspace/custom-skills/x-reader/scripts/xread.py comments <链接或ID> [--count 20]
+python3 ~/workspace/custom-skills/x-reader/scripts/xread.py read <链接或ID> [链接或ID ...] [--json]
+python3 ~/workspace/custom-skills/x-reader/scripts/xread.py comments <链接或ID> [--count 20] [--json]
+python3 ~/workspace/custom-skills/x-reader/scripts/xread.py thread <链接或ID> [--json]
 ```
 
-- `read`：全文、作者、北京时间、互动数据、图片/视频链接、引用帖。
+- `read`：全文、作者、北京时间、互动数据、图片/视频链接、引用帖；可一次传多个链接批量读，单条失败不影响其余。
 - `comments`：回复列表，默认 20 条、上限 100 条；注意上游可能只返回一部分，
   输出会注明返回条数与帖子显示的总回复数，不要把部分当全部。
+- `thread`：作者自己连发的长串按顺序读完。
+- 三条命令都支持 `--json`，需要结构化数据时用。
 - 作者资料随 `read` 一起返回（昵称、账号）；单独查账号主页本工具不支持。
 
 ## 路由

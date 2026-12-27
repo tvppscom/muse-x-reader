@@ -7,7 +7,9 @@
 
 - **读帖全文**：正文、作者、发布时间（北京时间）、点赞/转发/回复/浏览数据、图片视频链接、引用帖
 - **读评论**：回复列表（默认 20 条，上限 100 条；上游可能只返回一部分，输出会如实标注）
-- **零依赖**：Python 3 标准库，118 行单文件脚本，代码一眼看完
+- **读长串**：作者自己连发的 thread 按顺序一次读完
+- **批量读**：一次传多个链接，单条失败不影响其余；三条命令都支持 `--json` 结构化输出
+- **零依赖**：Python 3 标准库，188 行单文件脚本，代码一眼看完
 - **只读安全**：只联系公开的帖子数据接口，不发帖、不点赞、不写文件
 
 ## 安装（Muse）
@@ -22,8 +24,9 @@ git clone https://github.com/tvppscom/muse-x-reader.git ~/workspace/custom-skill
 ## 直接使用
 
 ```bash
-python3 scripts/xread.py read <x.com 链接或帖子ID>
-python3 scripts/xread.py comments <链接或ID> [--count 20]
+python3 scripts/xread.py read <链接或ID> [链接或ID ...] [--json]
+python3 scripts/xread.py comments <链接或ID> [--count 20] [--json]
+python3 scripts/xread.py thread <链接或ID> [--json]
 ```
 
 ## 局限
