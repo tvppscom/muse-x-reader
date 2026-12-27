@@ -11,6 +11,7 @@ Commands:
   read <url|id> [url|id ...] [--json|--md]  one or more posts, full text + stats
   comments <url|id> [--count N] [--json]    replies (default 20, max 100)
   thread <url|id> [--json|--md]            the author's own thread, in order
+  download <url|id>                     save post images/videos to ./x-media/
 
 v1.2: author card (followers/following/joined/bio), media direct links,
 community notes shown when present, --md Markdown export for read/thread.
@@ -24,7 +25,7 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 
 API = "https://api.fxtwitter.com"
-UA = "x-reader/1.2 (personal read-only tool)"
+UA = "x-reader/1.3 (personal read-only tool)"
 TIMEOUT = 20
 CST = timezone(timedelta(hours=8))
 
@@ -198,6 +199,25 @@ def cmd_thread(arg, as_json, as_md=False):
     return 0
 
 
+# --- v1.3 additions appended: media download command ---
+def cmd_download(arg):
+    import os, urllib.request as u
+    s = get_status(arg)
+    media = ((s.get("media") or {}).get("all")) or []
+    if not media:
+        print("no media in this post"); return 0
+    os.makedirs("x-media", exist_ok=True)
+    for i, m in enumerate(media, 1):
+        url = m.get("url", "")
+        ext = ".mp4" if m.get("type") == "video" else ".jpg"
+        path = f"x-media/{status_id(arg)}-{i}{ext}"
+        req = u.Request(url, headers={"User-Agent": UA})
+        with u.urlopen(req, timeout=60) as resp, open(path, "wb") as f:
+            f.write(resp.read())
+        print(f"saved {path}")
+    return 0
+
+
 def main(argv):
     if len(argv) < 3:
         print(__doc__)
@@ -218,6 +238,8 @@ def main(argv):
             return cmd_comments(args[0], count, as_json)
         if cmd == "thread":
             return cmd_thread(args[0], as_json, as_md)
+        if cmd == "download":
+            return cmd_download(args[0])
     except FetchError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
