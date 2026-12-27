@@ -1,0 +1,41 @@
+# muse-x-reader — 免登录读 X 帖子（Muse 技能）
+
+> 🧰 免费在线工具箱：**[www.tvpps.com](https://www.tvpps.com)** —— 常用在线工具集合，打开即用。
+
+给 Muse（或任何能跑 Python 的 AI Agent）用的极简 X 读取工具：
+不用登录 X 账号、不用 API 密钥、不用 cookie，只读公开帖子。
+
+- **读帖全文**：正文、作者、发布时间（北京时间）、点赞/转发/回复/浏览数据、图片视频链接、引用帖
+- **读评论**：回复列表（默认 20 条，上限 100 条；上游可能只返回一部分，输出会如实标注）
+- **零依赖**：Python 3 标准库，118 行单文件脚本，代码一眼看完
+- **只读安全**：只联系 FxEmbed 公开接口（api.fxtwitter.com），不发帖、不点赞、不写文件
+
+## 安装（Muse）
+
+```bash
+git clone https://github.com/tvppscom/muse-x-reader.git ~/workspace/custom-skills/x-reader
+```
+
+放进 `~/workspace/custom-skills/` 后，Muse 会按 SKILL.md 自动识别；
+之后把 x.com 链接发给它即可。
+
+## 直接使用
+
+```bash
+python3 scripts/xread.py read <x.com 链接或帖子ID>
+python3 scripts/xread.py comments <链接或ID> [--count 20]
+```
+
+## 局限
+
+- 不支持关键词搜索、趋势榜、账号时间线（找帖请用网页/社交搜索，再用本工具读全文）
+- 帖子已删除或账号受保护时读不到
+- 评论可能只返回一部分
+
+## 许可
+
+MIT
+
+---
+
+🧰 更多免费在线工具：**[www.tvpps.com](https://www.tvpps.com)**
